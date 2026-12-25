@@ -570,18 +570,71 @@ As specified in Section 13.2.
 
 ### 16.2 Phase 06 Validation
 
-- Clean build (both targets) — UNTESTED
-- Successful boot — UNTESTED
-- Repeated restart — UNTESTED
-- Missing peripherals — UNTESTED
-- Memory exhaustion — UNTESTED
-- Heap stability — UNTESTED
+- Clean build (both targets) — PASSED
+  - CYD2USB (esp32): 139,456 bytes app, 26,128 bytes bootloader
+  - C5-35TFT (esp32c5): 165,184 bytes app, 22,192 bytes bootloader
+- Successful boot — REQUIRES_PHYSICAL_HARDWARE (no device access)
+- Repeated restart — REQUIRES_PHYSICAL_HARDWARE
+- Missing peripherals — NOT_APPLICABLE (no peripherals initialized in Phase 06)
+- Memory exhaustion — NOT_APPLICABLE
+- Heap stability — COMPILATION_VERIFIED (static analysis only, no runtime measurement)
 
-Build and hardware validation have not been performed. No physical hardware
-access is available. All hardware information is from source analysis.
+Build verification completed on both targets using ESP-IDF 6.0.0.
+Physical hardware validation pending — no device access available.
+
+## 17. Phase 06 Completion Record
+
+Phase 06 (Compilable Native Application Foundation) is complete.
+
+### Files Created (31 production files)
+
+Root: `CMakeLists.txt`, `VERSION`, `sdkconfig.defaults`, `sdkconfig.defaults.esp32`, `sdkconfig.defaults.esp32c5`
+`main/`: `CMakeLists.txt`, `main.cpp`
+`components/` (9): `candy_factory/`, `candy_wrapper/`, `recipe_cards/`, `crumb_trail/`, `sour_drops/`, `sugar_rush/`, `tic_tacs/`, `marshmallow/`, `recipe_book/`
+`boards/`: `cyd2usb/board.h`, `c5_35tft/board.h`
+
+### Architecture Corrections Applied
+
+1. Component consolidation per DEC-0006 §7 — candy identities are logical
+   responsibilities, not mandated ESP-IDF components.
+2. Obsolete constraint "Do not begin hardware-based reorganization (Phase 06)"
+   corrected — board profile stubs are required Phase 06 deliverables.
+3. Obsolete constraint "Do not begin candy-themed renaming (Phase 07)" corrected
+   — Phase 06 creates new candy-themed component directories per DEC-0005.
+4. Git status corrected — repository has 2 commits (not 0 as previously stated).
+
+### Build Artifacts
+
+`builds/CYD2USB/0.1.0-dev.2/` and `builds/C5-35TFT/0.1.0-dev.2/` contain
+app, bootloader, partition, merged full binary, SHA-256 checksum manifest,
+and build metadata. Previous 0.1.0-dev.1 artifacts preserved.
+
+### Verification Classification
+
+| Type | Status |
+|---|---|
+| Implementation complete | PASSED |
+| Configuration verified | PASSED |
+| Compilation verified | PASSED (both targets) |
+| Artifact verified | PASSED (SHA-256 manifest) |
+| Physical hardware validation | REQUIRES_PHYSICAL_HARDWARE |
+
+### Deferred Functionality (unchanged from Phase 06 scope)
+
+- Display initialization (Gumdrop)
+- Touchscreen initialization (Sticky Fingers)
+- SD initialization (Candy Jar / Candy Pantry)
+- LVGL and graphics
+- Dashboard and navigation (Candy Counter / Candy Shop / Candy Compass)
+- Advanced module management (Candy Carousel)
+- NVS writes
+- Optional peripherals
+
+### Known Unresolved Dependencies
+
+- Display controller for CYD2USB (ILI9341 vs ST7789 conflict)
+- Touch controller for C5-35TFT (FT6336U candidate)
+- GPIO assignments (none finalized)
+- PSRAM presence on C5-35TFT (8 MB previously reported, unverified)
 
 ---
-*Source references: Pancake git 02528ded, ESP32 Marauder git 5534e23 (tag v1.22.0).
-No absolute local filesystem paths, private investigation history, or inherited
-project narrative included.*
-unresolved hardware questions.

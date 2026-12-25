@@ -1,0 +1,28 @@
+# FigLicious N.E.R.D.S. — Common SDK configuration defaults
+# Applies to all hardware targets. Target-specific overrides live in
+# sdkconfig.defaults.esp32 and sdkconfig.defaults.esp32c5.
+
+# Console output via UART0 for serial diagnostics.
+CONFIG_ESP_CONSOLE_UART=y
+CONFIG_ESP_CONSOLE_UART_NUM=0
+
+# Default log level: Info for startup diagnostics and heartbeat.
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_LOG_DEFAULT_LEVEL=3
+
+# FreeRTOS tick rate (100 Hz = 10 ms tick).
+CONFIG_FREERTOS_HZ=100
+
+# Watchdog: initialize but do not modify behavior for Phase 06.
+CONFIG_ESP_TASK_WDT=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=5
+CONFIG_ESP_TASK_WDT_PANIC=n
+
+# No automatic destructive recovery.
+CONFIG_ESP_SYSTEM_ABORT_ON_FATAL_ERROR=n
+
+# Enable heap tracking for memory diagnostics.
+CONFIG_HEAP_TRACING=y
+
+# No OTA partitioning in Phase 06.
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y

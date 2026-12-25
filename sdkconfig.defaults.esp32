@@ -1,0 +1,12 @@
+# FigLicious N.E.R.D.S. — Target-specific defaults for ESP32 (CYD2USB)
+# Includes sdkconfig.defaults automatically via SDKCONFIG_DEFAULTS.
+
+CONFIG_IDF_TARGET_ESP32=y
+CONFIG_ESP32_DEFAULT_CPU_FREQ_240=y
+CONFIG_ESP32_REV_MIN_3=y
+
+# CYD2USB operates without PSRAM.
+CONFIG_ESP32_SPIRAM_SUPPORT=n
+
+# ESP32 has two general-purpose SPI controllers (SPI2, SPI3).
+CONFIG_SPI_MASTER_ISR_IN_IRAM=y

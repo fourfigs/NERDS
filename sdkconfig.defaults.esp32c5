@@ -1,0 +1,12 @@
+# FigLicious N.E.R.D.S. — Target-specific defaults for ESP32-C5 (C5-35TFT)
+# Includes sdkconfig.defaults automatically via SDKCONFIG_DEFAULTS.
+
+CONFIG_IDF_TARGET_ESP32C5=y
+CONFIG_ESP32C5_DEFAULT_CPU_FREQ_80=y
+
+# C5-35TFT: PSRAM presence is unverified; do not assume successful initialization.
+# PSRAM is optional and not required for initial application operation.
+CONFIG_ESP32C5_SPIRAM_SUPPORT=n
+
+# ESP32-C5 has one general-purpose SPI controller (SPI2).
+CONFIG_SPI_MASTER_ISR_IN_IRAM=y

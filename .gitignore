@@ -45,6 +45,9 @@ wifi_secrets.h
 .pioenvs/
 .piolibdeps/
 /build/
+/builds/
+/sdkconfig
+/sdkconfig.old
 
 # Local Python environments
 __pycache__/
