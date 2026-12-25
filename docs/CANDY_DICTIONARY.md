@@ -65,7 +65,15 @@ priority. An approved identity may have deferred functionality.
 | Candy Pantry | Filesystem and storage management | Storage | candy_pantry/ | candy_pantry_ | CANDY_PANTRY | candy_pantry | FatFs/esp_vfs_fat | Shared | P1 | APPROVED |
 | Candy Jar | Physical microSD interface | Storage/HW | candy_jar/ | candy_jar_ | CANDY_JAR | candy_jar | sdspi_host/SPI | Target-specific | P1 | APPROVED |
 | Candy Carousel | General module manager | System | candy_carousel/ | candy_carousel_ | CANDY_CAROUSEL | candy_carousel | None | Shared | P3 | APPROVED |
+| Chocolate Bar | Battery monitoring and power status | System | chocolate_bar/ | chocolate_bar_ | CHOCOLATE_BAR | chocolate_bar | ADC/fuel gauge | Shared | P3 | Approved, implementation pending |
+| Candy Land | Web interface | UI | candy_land/ | candy_land_ | CANDY_LAND | candy_land | Wi-Fi/lwIP | Shared | P3 | Approved, deferred |
+| Candy Nap | Sleep and low-power management | System | candy_nap/ | candy_nap_ | CANDY_NAP | candy_nap | esp_pm/sleep APIs | Shared | P3 | Approved, deferred |
 | Figgy | Mascot | UI | figgy/ | figgy_ | FIGGY | figgy | None | Shared | P3 | APPROVED |
+| Frosting | UI theme management | UI | frosting/ | frosting_ | FROSTING | frosting | DisplayInterface | Shared | P2 | Approved, planned |
+| Melting Chocolate | Boot and screen loading display | UI | melting_chocolate/ | melting_chocolate_ | MELTING_CHOCOLATE | melting_chocolate | DisplayInterface | Shared | P2 | Approved, planned |
+| Sugar Crash | Power management and low-power mode transitions | System | sugar_crash/ | sugar_crash_ | SUGAR_CRASH | sugar_crash | esp_pm/sleep APIs | Shared | P3 | Approved, deferred |
+| Sugar Swirls | UI animation and transition effects | UI | sugar_swirls/ | sugar_swirls_ | SUGAR_SWIRLS | sugar_swirls | DisplayInterface/LVGL | Shared | P3 | Approved, planned |
+| Taffy Pull | Progress indicator and operation progress display | UI | taffy_pull/ | taffy_pull_ | TAFFY_PULL | taffy_pull | DisplayInterface | Shared | P2 | Approved, planned |
 
 ### Reserved identities
 
@@ -196,7 +204,20 @@ DEC-0005:
 - Candy Carousel reclassified: radio manager → **general module manager**
 - Sugar Sparkle remains an approved identity; its inherited implementation remains a retirement candidate
 
-No conflicting duplicate definitions are maintained. `docs/CANDY_DICTIONARY.md`
+The following Section 11 identities were added as Approved with implementation
+pending, deferred, or planned status:
+
+- **Chocolate Bar** — Battery management (implementation pending)
+- **Sugar Crash** — Power management (deferred)
+- **Candy Nap** — Sleep management (deferred)
+- **Candy Land** — Web interface (deferred)
+- **Melting Chocolate** — Loading screen (planned)
+- **Taffy Pull** — Progress indicator (planned)
+- **Frosting** — Themes (planned)
+- **Sugar Swirls** — Animations (planned)
+
+Approval status is independent of implementation status and priority. No
+conflicting duplicate definitions are maintained. `docs/CANDY_DICTIONARY.md`
 is the authoritative permanent reference; `.clinerules/00-figlicious.md`
 Section 11 mirrors it.
 
